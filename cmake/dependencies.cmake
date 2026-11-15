@@ -50,11 +50,11 @@ FetchContent_Declare(
     URL_HASH SHA256=d3a3bdba8f0300e5e4d3207e391ac6df15ba52b2f318679f3e0217b3310ad154
     ${_tp_options}
 )
-# grodansparadis/vscp @ 72968b7592dd1bfd8778afcfc7ddc2871616f662
+# grodansparadis/vscp @ d75d4f5c6c097a1dca841b63727c79c522b701ce (master)
 FetchContent_Declare(
     tp_vscp
-    URL https://codeload.github.com/grodansparadis/vscp/tar.gz/72968b7592dd1bfd8778afcfc7ddc2871616f662
-    URL_HASH SHA256=5670d77547539bd4c151221a87c8a3cefea3f607812ab4ba5fd2308e1d529ac8
+    URL https://codeload.github.com/grodansparadis/vscp/tar.gz/d75d4f5c6c097a1dca841b63727c79c522b701ce
+    URL_HASH SHA256=709763c16c995b65787e72947f9c3f45a03a404c708286c7cad00b53dcaedbb5
     ${_tp_options}
 )
 # B-Con/crypto-algorithms @ cfbde48414baacf51fc7c74f275190881f037d32
