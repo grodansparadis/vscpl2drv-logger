@@ -82,6 +82,13 @@ if (WIN32)
     find_package(dlfcn-win32 CONFIG REQUIRED)
 endif()
 
+
+# vscphelper.cpp logs through the helper logging functions, which are built
+# into each target. On Windows they are exported, not imported.
+if(WIN32)
+  add_compile_definitions(VSCP_HELPER_LOGGING_EXPORTS VSCP_HELPER_LOGGING_BACKEND_EXPORTS)
+endif()
+
 add_executable(${PROJECT_NAME})
 target_sources(${PROJECT_NAME} PRIVATE main.cpp
   ${THIRD_PARTY_MUSTACHE_DIR}/mustache.hpp
@@ -93,6 +100,9 @@ target_sources(${PROJECT_NAME} PRIVATE main.cpp
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscpdatetime.cpp
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelper.h
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelper.cpp
+  ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelperlogging.cpp
+  ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelperlogging-forward.cpp
+  ${THIRD_PARTY_VSCP_DIR}/src/common/vscphelper-common.cpp
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/canal.h
   ${THIRD_PARTY_VSCP_DIR}/src/common/vscpbase64.h
   ${THIRD_PARTY_VSCP_DIR}/src/common/vscpbase64.c
@@ -142,6 +152,9 @@ if (WIN32)
   target_link_libraries(${PROJECT_NAME} PRIVATE     
     expat::expat
     dlfcn-win32::dl
+    OpenSSL::SSL
+    OpenSSL::Crypto
+    ws2_32
   )
   
   # Add threading library if found

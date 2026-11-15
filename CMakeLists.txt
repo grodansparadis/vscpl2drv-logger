@@ -298,6 +298,13 @@ set(RESOURCE_FILES
         README.md
         forms/index.html)
 
+
+# vscphelper.cpp logs through the helper logging functions, which are built
+# into each target. On Windows they are exported, not imported.
+if(WIN32)
+  add_compile_definitions(VSCP_HELPER_LOGGING_EXPORTS VSCP_HELPER_LOGGING_BACKEND_EXPORTS)
+endif()
+
 # Add files to library
 add_library(vscpl2drv-logger
   ./src/vscpl2drv-logger.cpp
@@ -308,6 +315,9 @@ add_library(vscpl2drv-logger
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscp.h
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelper.h
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelper.cpp
+  ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelperlogging.cpp
+  ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscphelperlogging-forward.cpp
+  ${THIRD_PARTY_VSCP_DIR}/src/common/vscphelper-common.cpp
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/guid.h
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/guid.cpp 
   ${THIRD_PARTY_VSCP_DIR}/src/vscp/common/vscp.h
