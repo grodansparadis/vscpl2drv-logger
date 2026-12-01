@@ -17,7 +17,9 @@ jobs:
       matrix:
         include:
           - name: linux
-            os: ubuntu-latest
+            # The oldest supported Ubuntu, so the .deb also runs on Debian 12
+            # and Ubuntu 22.04/24.04 (ubuntu-latest needs a newer glibc)
+            os: ubuntu-22.04
             cpack_generators: "TGZ;DEB"
           - name: windows
             os: windows-2022
