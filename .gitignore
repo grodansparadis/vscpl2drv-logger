@@ -74,3 +74,6 @@ man/build/
 
 #Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
+
+# Codacy tooling
+.codacy/
