@@ -7,3 +7,5 @@
 * [FAQ](./faq.md)
 * [Useful links](./links.md)
 * [Document History](./history.md) 
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/vscpl2drv-logger/releases/download/docs-latest/vscpl2drv-logger.pdf)
