@@ -161,7 +161,7 @@ CLog::open(std::string& path, cguid& guid)
 
   // Read configuration file
   if (!doLoadConfig(path)) {
-    spdlog::error("[vscpl2drv-logger] Failed to load configuration file [%s]",
+    spdlog::error("[vscpl2drv-logger] Failed to load configuration file [{}]",
                   path.c_str());
   }
 
@@ -315,7 +315,7 @@ CLog::doLoadConfig(std::string& path)
     }
 
     if (m_bDebug) {
-      spdlog::debug("ReadConfig: 'debug' set to %s",
+      spdlog::debug("ReadConfig: 'debug' set to {}",
                     m_bDebug ? "true" : "false");
     }
   }
@@ -333,7 +333,7 @@ CLog::doLoadConfig(std::string& path)
     }
 
     if (m_bDebug) {
-      spdlog::debug("ReadConfig: 'write' set to %s",
+      spdlog::debug("ReadConfig: 'write' set to {}",
                     m_bWrite ? "true" : "false");
     }
   }
@@ -351,7 +351,7 @@ CLog::doLoadConfig(std::string& path)
     }
 
     if (m_bDebug) {
-      spdlog::debug("ReadConfig: 'path' set to %s", m_pathLogFile.c_str());
+      spdlog::debug("ReadConfig: 'path' set to {}", m_pathLogFile.c_str());
     }
   }
   catch (...) {
@@ -370,7 +370,7 @@ CLog::doLoadConfig(std::string& path)
     }
 
     if (m_bDebug) {
-      spdlog::debug("ReadConfig: 'overwrite' set to %s",
+      spdlog::debug("ReadConfig: 'overwrite' set to {}",
                     m_bOverWrite ? "true" : "false");
     }
   }
@@ -1200,7 +1200,7 @@ CLog::handleHLO(vscpEvent* pEvent)
       if (openLogFile()) {
         if (m_bDebug) {
           spdlog::debug("[vscpl2drv-logger] HLO-CMD OPEN - Opening logfile "
-                        "[%s][%s] .",
+                        "[{}][{}] .",
                         m_pathLogFile.c_str(),
                         (m_logStream.is_open() ? "open" : "closed"));
         }
@@ -1210,7 +1210,7 @@ CLog::handleHLO(vscpEvent* pEvent)
       }
       else {
         spdlog::error("[vscpl2drv-logger] HLO-CMD OPEN - Failed to "
-                      "open logfile [%s].",
+                      "open logfile [{}].",
                       m_pathLogFile.c_str());
         // ERROR
         j_rply["op"] = "open";
@@ -1221,7 +1221,7 @@ CLog::handleHLO(vscpEvent* pEvent)
     }
     else {
       spdlog::error("[vscpl2drv-logger] HLO-CMD OPEN - logfile "
-                    "already open [%s].",
+                    "already open [{}].",
                     m_pathLogFile.c_str());
       // ERROR
       j_rply["op"] = "open";
@@ -1234,7 +1234,7 @@ CLog::handleHLO(vscpEvent* pEvent)
   else if ("close" == hlo_op) {
     if (m_bDebug) {
       spdlog::error("[vscpl2drv-logger] HLO-CMD CLOSE - Closing "
-                    "logfile [%s][%s] .",
+                    "logfile [{}][{}] .",
                     m_pathLogFile.c_str(),
                     (m_logStream.is_open() ? "open" : "closed"));
     }
@@ -1251,7 +1251,7 @@ CLog::handleHLO(vscpEvent* pEvent)
     // Unknow command
     if (m_bDebug) {
       spdlog::error("[vscpl2drv-logger] HLO-CMD unknown command "
-                    "logfile [%s][%s] .",
+                    "logfile [{}][{}] .",
                     hlo_op.c_str(),
                     m_pathLogFile.c_str());
     }
@@ -1424,13 +1424,13 @@ CLog::openLogFile(void)
 
       m_logStream.open(m_pathLogFile, std::ios::out | std::ios::trunc);
       if (!m_logStream.is_open()) {
-        spdlog::error("[vscpl2drv-logger] Failed to open log file [%s].",
+        spdlog::error("[vscpl2drv-logger] Failed to open log file [{}].",
                       m_pathLogFile.c_str());
         return false;
       }
 
       if (m_bDebug) {
-        spdlog::debug("Successfully opened logfile [%s]",
+        spdlog::debug("Successfully opened logfile [{}]",
                       m_pathLogFile.c_str());
       }
 
@@ -1452,13 +1452,13 @@ CLog::openLogFile(void)
 
       m_logStream.open(m_pathLogFile, std::ios::out | std::ios::app);
       if (!m_logStream.is_open()) {
-        spdlog::error("[vscpl2drv-logger] Failed to open log file [%s].",
+        spdlog::error("[vscpl2drv-logger] Failed to open log file [{}].",
                       m_pathLogFile.c_str());
         return false;
       }
 
       if (m_bDebug) {
-        spdlog::debug("Successfully opened logfile [%s]",
+        spdlog::debug("Successfully opened logfile [{}]",
                       m_pathLogFile.c_str());
       }
     }
