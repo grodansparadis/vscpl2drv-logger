@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v15.2.2 - 2026-12-23
+
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 - Replaced the external README logo with a locally included, attributed VSCP logo.
 - Fix: a log file that cannot be opened no longer stops the driver: it is reported, and the driver logs without it. The log file is only opened when file logging is enabled.
